@@ -18,6 +18,15 @@
     <link rel="icon" href="{{ url_for('static', filename='img/favicon.ico') }}" />
     
     <link href="{{ url_for('static', filename='css/bootstrap.css') }}?v=1.1.34" rel="stylesheet">
+    {# Teste temporário de Material Icons decorativos; migrar para o Design System após validação. #}
+    <style>
+      .material-icons-outlined.scielo-icon-menu::before {
+        content: "menu";
+      }
+      .material-icons-outlined.scielo-icon-language::before {
+        content: "language";
+      }
+    </style>
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!--[if lt IE 9]>
       <script src="{{ url_for('static', filename='js/vendor/html5-3.6-respond-1.1.0.min.js') }}"></script>
