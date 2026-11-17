@@ -1,14 +1,16 @@
 {% import 'macros/collection.html' as coll_macro %}
 
-<section class="scielo__search-articles mb-5">
+<section class="scielo__search-articles mb-5 pt-4 pt-md-5" aria-labelledby="main-search-heading">
   <div class="container">
+    <h2 id="main-search-heading" class="h4 text-center text-md-start text-break mb-1">{% trans %}Buscar no SciELO{% endtrans %}</h2>
+    <p class="small text-muted text-center text-md-start text-break mb-4">{% trans %}Encontre artigos, preprints e outros conteúdos científicos.{% endtrans %}</p>
     <form hidden method="get" action="{{ config.URL_SEARCH }}" id="searchForm" name="searchForm">
       <input type="hidden" name="q" id="q" value="">
       <input type="hidden" name="lang" id="lang" value="{% if g.lang %}{{ g.lang[:2] }}{% endif %}">
       <input type="hidden" name="filter[in][]" value="{{ config.OPAC_COLLECTION }}">
       <button type="submit">Enviar</button>
     </form>
-    <form name="searchFormBuilder" action="{{ config.URL_SEARCH }}" method="get" class="searchForm searchFormBuilder">
+    <form name="searchFormBuilder" action="{{ config.URL_SEARCH }}" method="get" class="searchForm searchFormBuilder mb-0">
       <div class="row">
           <div class="col-12 col-md-8 col-lg-10">
               

@@ -3608,3 +3608,11 @@ msgstr "Suggestions available: %(count)s."
 #: opac/webapp/templates/collection/index.html
 msgid "Use as setas para navegar pelas sugestões e Enter para selecionar."
 msgstr "Use the arrow keys to navigate suggestions and Enter to select."
+
+#: opac/webapp/templates/collection/includes/levelMenu_search.html
+msgid "Buscar no SciELO"
+msgstr "Search SciELO"
+
+#: opac/webapp/templates/collection/includes/levelMenu_search.html
+msgid "Encontre artigos, preprints e outros conteúdos científicos."
+msgstr "Find articles, preprints and other scientific content."
