@@ -548,16 +548,20 @@ var Portal = {
 
 			
 			if ($('#tst').length){
-				$('#tst').typeahead({
+				var journalTypeahead = $('#tst').typeahead({
 					cancelButton: false,
 					selector: {
 						list: 'list-group',
 						item: 'list-group-item'
 					},
 					callback: {
+						onNavigateBefore: function (node, query, event) {
+							if (event.keyCode === 38 || event.keyCode === 40) event.preventInputChange = true;
+						},
 						onLayoutBuiltAfter: function () {
 							var list = this.resultContainer.find('.list-group');
-							list.addClass('position-absolute sticky-top top-100 start-0 w-100 shadow mt-1')
+							list.addClass('position-absolute sticky-top top-100 start-0 w-100 shadow mt-1 bg-white overflow-auto')
+								.css('max-height', '20rem')
 								.toggleClass('d-none', !this.container.hasClass('result'));
 							list.find('.list-group-item').addClass('list-group-item-action p-0');
 							list.find('a').addClass('d-block px-3 py-2 text-reset text-decoration-none text-break text-start fw-normal');
@@ -569,33 +573,42 @@ var Portal = {
 							});
 							this.node.removeAttr('aria-activedescendant');
 							if (this.result.length) {
-								list.attr('aria-label', this.node.attr('aria-label'));
+								list.attr('aria-label', $('label[for="' + this.node.attr('id') + '"]').text().trim());
 								this.node.attr('aria-controls', 'journalSearchSuggestions');
 							} else {
 								this.node.removeAttr('aria-controls');
 							}
 							this.node.attr('aria-expanded', this.container.hasClass('result') && !!this.result.length);
+							$('#journalSearchHelp').toggleClass('d-none', !this.result.length || !this.container.hasClass('result'));
+							$('#journalSearchStatus').text(this.result.length && this.container.hasClass('result')
+								? this.node.attr('data-results-template').replace('{count}', this.result.length) : '');
 
 						},
 						onShowLayout: function () {
 							this.resultContainer.find('.list-group').removeClass('d-none');
 							this.node.attr('aria-expanded', !!this.result.length);
+							$('#journalSearchHelp').toggleClass('d-none', !this.result.length);
+							$('#journalSearchStatus').text(this.result.length
+								? this.node.attr('data-results-template').replace('{count}', this.result.length) : '');
 						},
 						onHideLayout: function () {
 							this.resultContainer.find('.list-group').addClass('d-none');
 							this.node.attr('aria-expanded', 'false').removeAttr('aria-activedescendant');
-							this.resultContainer.find('[role="option"]').attr('aria-selected', 'false');
+							this.resultContainer.find('[role="option"]').attr('aria-selected', 'false').removeClass('active');
+							$('#journalSearchHelp').addClass('d-none');
+							$('#journalSearchStatus').text('');
 						},
 						onEnter: function (node, item) {
 							if (!item || node.attr('aria-expanded') !== 'true') return;
 							var option = item.find('[role="option"]');
-							this.resultContainer.find('[role="option"]').attr('aria-selected', 'false');
-							option.attr('aria-selected', 'true');
+							this.resultContainer.find('[role="option"]').attr('aria-selected', 'false').removeClass('active');
+							option.attr('aria-selected', 'true').addClass('active');
 							node.attr('aria-activedescendant', option.attr('id'));
+							if (option.length) option[0].scrollIntoView({ block: 'nearest' });
 						},
 						onLeave: function () {
 							this.node.removeAttr('aria-activedescendant');
-							this.resultContainer.find('[role="option"]').attr('aria-selected', 'false');
+							this.resultContainer.find('[role="option"]').attr('aria-selected', 'false').removeClass('active');
 						}
 					},
 					order: "asc",
@@ -637,6 +650,17 @@ var Portal = {
 				});
 				var journalSearch = $('#tst');
 				var clearJournalSearch = $('#clearJournalSearch');
+                // Escape closes suggestions without the library clearing the query.
+                journalSearch[0].addEventListener('keydown', function (event) {
+                    if (event.key === 'Escape') {
+                        event.preventDefault();
+                        event.stopImmediatePropagation();
+                        journalTypeahead.hideLayout();
+                    } else if (event.key === 'Enter' && !this.hasAttribute('aria-activedescendant')) {
+                        event.preventDefault();
+                        event.stopImmediatePropagation();
+                    }
+                }, true);
 				journalSearch.on('input', function () {
 					clearJournalSearch.toggleClass('invisible', !this.value.length);
 				});

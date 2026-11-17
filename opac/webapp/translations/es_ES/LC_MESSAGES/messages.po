@@ -3814,3 +3814,19 @@ msgstr "Cancelar"
 #: opac/webapp/templates/article/classic_notice.html
 msgid "Continuar"
 msgstr "Continuar"
+
+#: opac/webapp/templates/collection/index.html
+msgid "Buscar periódico pelo nome"
+msgstr "Buscar revista por nombre"
+
+#: opac/webapp/templates/collection/index.html
+msgid "Digite o nome do periódico"
+msgstr "Introduzca el nombre de la revista"
+
+#: opac/webapp/templates/collection/index.html
+msgid "Sugestões disponíveis: %(count)s."
+msgstr "Sugerencias disponibles: %(count)s."
+
+#: opac/webapp/templates/collection/index.html
+msgid "Use as setas para navegar pelas sugestões e Enter para selecionar."
+msgstr "Use las flechas para navegar por las sugerencias y Enter para seleccionar."
