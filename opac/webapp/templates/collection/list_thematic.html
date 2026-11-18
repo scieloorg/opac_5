@@ -47,12 +47,12 @@
                             </li>
                             <li class="nav-item" role="presentation">
                                 <a class="ms-1 btn btn-sm btn-secondary mb-0 {% if query_filter == 'current' %}active {% endif %} scielo__btn-with-icon--left" href="{{ url_for('.collection_list_thematic', status='current') }}">
-                                <span class="lbl-corrente"><span class="material-icons" style="color: #1e7c32">fiber_manual_record</span>{% trans %}Ativos{% endtrans %}</span>
+                                <span class="lbl-corrente"><span class="material-icons scielo-icon-fiber-manual-record" style="color: #1e7c32" aria-hidden="true"></span>{% trans %}Ativos{% endtrans %}</span>
                                 </a> 
                             </li>
                             <li class="nav-item" role="presentation">
                                 <a class="ms-1 btn btn-sm btn-secondary mb-0 {% if query_filter == 'no-current' %}active {% endif %} scielo__btn-with-icon--left" href="{{ url_for('.collection_list_thematic', status='no-current') }}">
-                                <span class="lbl-nao-corrente"><span class="material-icons" style="color: #c63800;">fiber_manual_record</span>{% trans %}Descontinuados{% endtrans %}</span>
+                                <span class="lbl-nao-corrente"><span class="material-icons scielo-icon-fiber-manual-record" style="color: #c63800;" aria-hidden="true"></span>{% trans %}Descontinuados{% endtrans %}</span>
                                 </a> 
                             </li>
                         </ul>
