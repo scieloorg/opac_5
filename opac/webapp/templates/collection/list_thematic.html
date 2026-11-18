@@ -23,7 +23,7 @@
             </li>
         </ul>
 
-        <div class="row collectionListSearch">
+        <div class="row collectionListSearch align-items-center gy-2">
             <div class="col col-md-6">
                 <select class="form-select collection-areas-filter" onchange="changeAreaFilter(this)">
                     <option value="areas" {% if filter == "areas" %} selected {% endif %}>{% trans %}Grandes áreas do
@@ -36,22 +36,22 @@
 
         <div class="tab-content">
             <div class="tab-pane active collectionListStart" id="areasConhecimento">
-                <div class="row collectionListSearch">
+                <div class="row collectionListSearch align-items-center gy-2">
                     <div class="col-12 col-lg-6">
                         
-                        <ul class="nav nav-pills">
+                        <ul class="nav nav-pills mb-0">
                             <li class="nav-item" role="presentation">
-                                <a class="btn btn-sm btn-secondary {% if query_filter == '' %}active {% endif %}" href="{{ url_for('.collection_list_thematic') }}">
+                                <a class="btn btn-sm btn-secondary mb-0 {% if query_filter == '' %}active {% endif %}" href="{{ url_for('.collection_list_thematic') }}">
                                     {% trans %}Todos{% endtrans %}
                                 </a> 
                             </li>
                             <li class="nav-item" role="presentation">
-                                <a class="ms-1 btn btn-sm btn-secondary {% if query_filter == 'current' %}active {% endif %} scielo__btn-with-icon--left" href="{{ url_for('.collection_list_thematic', status='current') }}">
+                                <a class="ms-1 btn btn-sm btn-secondary mb-0 {% if query_filter == 'current' %}active {% endif %} scielo__btn-with-icon--left" href="{{ url_for('.collection_list_thematic', status='current') }}">
                                 <span class="lbl-corrente"><span class="material-icons" style="color: #1e7c32">fiber_manual_record</span>{% trans %}Ativos{% endtrans %}</span>
                                 </a> 
                             </li>
                             <li class="nav-item" role="presentation">
-                                <a class="ms-1 btn btn-sm btn-secondary {% if query_filter == 'no-current' %}active {% endif %} scielo__btn-with-icon--left" href="{{ url_for('.collection_list_thematic', status='no-current') }}">
+                                <a class="ms-1 btn btn-sm btn-secondary mb-0 {% if query_filter == 'no-current' %}active {% endif %} scielo__btn-with-icon--left" href="{{ url_for('.collection_list_thematic', status='no-current') }}">
                                 <span class="lbl-nao-corrente"><span class="material-icons" style="color: #c63800;">fiber_manual_record</span>{% trans %}Descontinuados{% endtrans %}</span>
                                 </a> 
                             </li>
@@ -59,11 +59,9 @@
                     </div>
 
                     <div class="col-12 col-lg-6">
-                        <label for="q-field-journal-thematic" class="visually-hidden">
-                            {% trans %}Digite para filtrar a lista{% endtrans %}
-                        </label>
-                        <input id="q-field-journal-thematic" type="text" class="form-control collectionSearch"
-                            placeholder="{% trans %}Digite para filtrar a lista{% endtrans %}" />
+                        {% with journal_filter_id="q-field-journal-thematic" %}
+                          {% include "collection/includes/journal_list_filter.html" %}
+                        {% endwith %}
                     </div>
                 </div>
 

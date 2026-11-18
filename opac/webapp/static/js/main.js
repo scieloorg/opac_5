@@ -977,6 +977,9 @@ var Portal = {
 			var trs = $(".collectionListStart .table-journal-list tbody tr");
 			var tds = $(".collectionListStart .table-journal-list tr td");
 			var searchInput = $(".collectionListStart .collectionSearch");
+            var filterStatus = $('#journalFilterStatus');
+            var announceFilterTimer;
+
 
 			$('#alpha .collectionListTotalInfo').text('(total ' + trs.length + ')');
 			
@@ -992,6 +995,24 @@ var Portal = {
 						td.parentElement.style.display = "none";
 					}
 				}
+                // Announce the existing filter result after typing pauses.
+                clearTimeout(announceFilterTimer);
+                announceFilterTimer = setTimeout(function () {
+                    var matches = Object.create(null);
+                    searchInput.closest('.collectionListStart').find('.journalTitle').each(function () {
+                        var hidden = $(this).parents('tr').filter(function () {
+                            return this.style.display === 'none';
+                        }).length;
+                        if (!hidden) matches[$(this).closest('a').attr('href') || this.textContent] = true;
+                    });
+                    var count = Object.keys(matches).length;
+                    $('#alpha .collectionListTotalInfo').text('(total ' + count + ')');
+                    var template = filterStatus.attr('data-results-template');
+                    if (template) {
+                        var message = template.replace('{count}', count);
+                        if (filterStatus.text() !== message) filterStatus.text(message);
+                    }
+                }, 350);
 			});
 
 			/* Ajuste automatico nome da coleção */

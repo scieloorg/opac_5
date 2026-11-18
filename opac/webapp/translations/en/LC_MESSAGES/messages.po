@@ -3616,3 +3616,11 @@ msgstr "Search SciELO"
 #: opac/webapp/templates/collection/includes/levelMenu_search.html
 msgid "Encontre artigos, preprints e outros conteúdos científicos."
 msgstr "Find articles, preprints and other scientific content."
+
+#: opac/webapp/templates/collection/includes/journal_list_filter.html
+msgid "Filtrar periódicos"
+msgstr "Filter journals"
+
+#: opac/webapp/templates/collection/includes/journal_list_filter.html
+msgid "Periódicos encontrados: %(count)s."
+msgstr "Journals found: %(count)s."

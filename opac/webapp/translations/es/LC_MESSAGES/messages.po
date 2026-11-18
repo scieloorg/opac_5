@@ -3650,3 +3650,11 @@ msgstr "Buscar en SciELO"
 #: opac/webapp/templates/collection/includes/levelMenu_search.html
 msgid "Encontre artigos, preprints e outros conteúdos científicos."
 msgstr "Encuentre artículos, preprints y otros contenidos científicos."
+
+#: opac/webapp/templates/collection/includes/journal_list_filter.html
+msgid "Filtrar periódicos"
+msgstr "Filtrar revistas"
+
+#: opac/webapp/templates/collection/includes/journal_list_filter.html
+msgid "Periódicos encontrados: %(count)s."
+msgstr "Revistas encontradas: %(count)s."
