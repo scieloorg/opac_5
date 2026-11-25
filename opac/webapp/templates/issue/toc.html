@@ -2,6 +2,19 @@
 
 {% block title %}{{ issue_bibliographic_strip|default('--', True) }}{% endblock %}
 
+{% block extra_meta %}
+  {{ super() }}
+  {# Ajuste temporário de contraste dos selos de seção; migrar para o Design System. #}
+  <style>
+    .badge.badge-info.scielo-issue-section-badge {
+      background-color: #1d8193;
+    }
+    .scielo__theme--dark .badge.badge-info.scielo-issue-section-badge {
+      background-color: #1a7685;
+    }
+  </style>
+{% endblock %}
+
 {% block main_content %}
 
 <!-- Only on mobile -->
@@ -199,7 +212,7 @@
                           {% with nova_variavel=article.get_section_by_lang(g.lang[:2])%}
                               <!-- Aqui você pode usar 'nova_variavel' -->
                               {% if nova_variavel %}
-                                <span class="badge badge-info d-inline px-2 py-1 border-0">{{ nova_variavel | safe }}</span><br>
+                                <span class="badge badge-info scielo-issue-section-badge d-inline px-2 py-1 border-0">{{ nova_variavel | safe }}</span><br>
                               {% endif %}
                           {% endwith %}
                           <strong class="d-block mt-2">{{ article.get_title_by_lang(g.lang[:2])|default(_('Documento sem título'), true) | safe }}</strong>
