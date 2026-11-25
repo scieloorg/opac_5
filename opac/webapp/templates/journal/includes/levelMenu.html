@@ -24,7 +24,7 @@
               &laquo; {% trans %}Número anterior{% endtrans %}
             </a>
           {% else %}
-            <a title="{% trans %}número anterior{% endtrans %}" href="#" class="btn disabled">
+            <a title="{% trans %}número anterior{% endtrans %}" role="link" aria-disabled="true" class="btn disabled">
               &laquo; {% trans %}Número anterior{% endtrans %}
             </a>          
           {% endif %}
@@ -38,7 +38,7 @@
             </a>
           {% else %}
             {# página do periódico #}
-            <a title="{% trans %}número seguinte{% endtrans %}" href="#" class="btn disabled">
+            <a title="{% trans %}número seguinte{% endtrans %}" role="link" aria-disabled="true" class="btn disabled">
                {% trans %}Número seguinte{% endtrans %} &raquo;
             </a>
           {% endif %}
