@@ -5,6 +5,7 @@
   {% include "journal/includes/journal_info.html" %}
   {% include "journal/includes/levelMenu.html" %}
 
+  <main id="content" tabindex="-1">
   {% block main_content %}
 
     <!-- Only on mobile -->
@@ -119,6 +120,7 @@
     </section>
 
   {% endblock %}
+  </main>
 
   {% include "journal/includes/contact_footer.html" %}
 
