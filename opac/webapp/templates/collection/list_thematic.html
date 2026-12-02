@@ -47,12 +47,12 @@
                             </li>
                             <li class="nav-item" role="presentation">
                                 <a class="ms-1 btn btn-sm btn-secondary mb-0 {% if query_filter == 'current' %}active {% endif %} scielo__btn-with-icon--left" href="{{ url_for('.collection_list_thematic', status='current') }}">
-                                <span class="lbl-corrente"><span class="material-icons scielo-icon-fiber-manual-record" style="color: #1e7c32" aria-hidden="true"></span>{% trans %}Ativos{% endtrans %}</span>
+                                <span class="lbl-corrente"><span class="material-icons scielo-icon-fiber-manual-record scielo-icon-status-active" aria-hidden="true"></span>{% trans %}Ativos{% endtrans %}</span>
                                 </a> 
                             </li>
                             <li class="nav-item" role="presentation">
                                 <a class="ms-1 btn btn-sm btn-secondary mb-0 {% if query_filter == 'no-current' %}active {% endif %} scielo__btn-with-icon--left" href="{{ url_for('.collection_list_thematic', status='no-current') }}">
-                                <span class="lbl-nao-corrente"><span class="material-icons scielo-icon-fiber-manual-record" style="color: #c63800;" aria-hidden="true"></span>{% trans %}Descontinuados{% endtrans %}</span>
+                                <span class="lbl-nao-corrente"><span class="material-icons scielo-icon-fiber-manual-record scielo-icon-status-inactive" aria-hidden="true"></span>{% trans %}Descontinuados{% endtrans %}</span>
                                 </a> 
                             </li>
                         </ul>
@@ -87,8 +87,8 @@
                                     {% endif %}
                                 </th>
                                 <th>
-                                    <button id="btnGroupDropDownloadTable" type="button" class="btn btn-sm btn-secondary scielo__btn-with-icon--only dropdown-toggle mb-0 float-end d-print-none" data-bs-toggle="dropdown" aria-expanded="false">
-                                        <span class="material-icons-outlined">download</span>
+                                    <button id="btnGroupDropDownloadTable" type="button" class="btn btn-sm btn-secondary scielo__btn-with-icon--only dropdown-toggle mb-0 float-end d-print-none" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{% trans %}Baixar lista de periódicos{% endtrans %}">
+                                        <span class="material-icons-outlined scielo-icon-download" aria-hidden="true"></span>
                                     </button>
                                     <ul class="dropdown-menu dropdown-menu-end">
                                         <li>

@@ -3799,3 +3799,31 @@ msgstr "Filtrar revistas"
 #: opac/webapp/templates/collection/includes/journal_list_filter.html
 msgid "Periódicos encontrados: %(count)s."
 msgstr "Revistas encontradas: %(count)s."
+
+#. Accessible name for an icon-only control (DS-09).
+msgid "Página inicial"
+msgstr "Inicio"
+
+#. Accessible name for an icon-only control (DS-09).
+msgid "Próximo fascículo"
+msgstr "Número siguiente"
+
+#. Accessible name for an icon-only control (DS-09).
+msgid "Fascículo anterior"
+msgstr "Número anterior"
+
+#. Accessible name for an icon-only control (DS-09).
+msgid "Lista de fascículos"
+msgstr "Lista de números"
+
+#. Accessible name for an icon-only control (DS-09).
+msgid "Opções do fascículo"
+msgstr "Opciones del número"
+
+#. Accessible name for an icon-only control (DS-09).
+msgid "Baixar lista de periódicos"
+msgstr "Descargar lista de revistas"
+
+#. Accessible name for an icon-only control (DS-09).
+msgid "Compartilhar"
+msgstr "Compartir"

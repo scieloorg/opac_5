@@ -12,7 +12,7 @@
             class="btn scielo__btn-with-icon--only mb-0"
             aria-label="{% trans %}Página inicial do periódico{% endtrans %}"
           >
-            <span class="material-icons-outlined" aria-hidden="true">home</span>
+            <span class="material-icons-outlined scielo-icon-home" aria-hidden="true"></span>
           </a>
 
           {# Sumário #}
@@ -31,7 +31,7 @@
               aria-disabled="true"
               tabindex="-1"
             >
-              <span class="material-icons-outlined" aria-hidden="true">navigate_before</span>
+              <span class="material-icons-outlined scielo-icon-navigate-before" aria-hidden="true"></span>
               <span class="d-none d-xl-block">{% trans %}Anterior{% endtrans %}</span>
               <span class="visually-hidden">{% trans %}(indisponível){% endtrans %}</span>
             </a>
@@ -51,7 +51,7 @@
                 aria-label="{% trans %}Artigo anterior{% endtrans %}"
               >
             {% endif %}
-                <span class="material-icons-outlined" aria-hidden="true">navigate_before</span>
+                <span class="material-icons-outlined scielo-icon-navigate-before" aria-hidden="true"></span>
                 <span class="d-none d-xl-block">{% trans %}Anterior{% endtrans %}</span>
               </a>
           {%- endif %}
@@ -76,7 +76,7 @@
               tabindex="-1"
             >
               <span class="d-none d-xl-block">{% trans %}Seguinte{% endtrans %}</span>
-              <span class="material-icons-outlined" aria-hidden="true">navigate_next</span>
+              <span class="material-icons-outlined scielo-icon-navigate-next" aria-hidden="true"></span>
               <span class="visually-hidden">{% trans %}(indisponível){% endtrans %}</span>
             </a>
           {% else %}
@@ -96,7 +96,7 @@
               >
             {%- endif %}
                 <span class="d-none d-xl-block">{% trans %}Seguinte{% endtrans %}</span>
-                <span class="material-icons-outlined" aria-hidden="true">navigate_next</span>
+                <span class="material-icons-outlined scielo-icon-navigate-next" aria-hidden="true"></span>
               </a>
           {%- endif %}
 
@@ -121,7 +121,7 @@
             aria-haspopup="menu"
             type="button"
           >
-            <span class="material-icons-outlined" aria-hidden="true">article</span>
+            <span class="material-icons-outlined scielo-icon-article" aria-hidden="true"></span>
             <strong>{% trans %}Conteúdo:{% endtrans %}</strong>
 
             <!--resumo-->
@@ -330,7 +330,7 @@
             class="btn scielo__btn-with-icon--only mb-0"
             aria-label="{% trans %}Página inicial do periódico{% endtrans %}"
           >
-            <span class="material-icons-outlined" aria-hidden="true">home</span>
+            <span class="material-icons-outlined scielo-icon-home" aria-hidden="true"></span>
           </a>
 
           <a
@@ -590,7 +590,7 @@
                 aria-haspopup="menu"
                 aria-label="{% trans %}Opções de ePDF{% endtrans %}"
               >
-                <span class="material-icons-outlined" aria-hidden="true">share</span>
+                <span class="material-icons-outlined scielo-icon-share" aria-hidden="true"></span>
               </button>
 
               <ul class="dropdown-menu" aria-labelledby="btnGroupDropArticleEPDFMobile">

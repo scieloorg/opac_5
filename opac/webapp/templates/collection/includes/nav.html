@@ -180,7 +180,8 @@
 
     function setIcon(iconName) {
       if (icon) {
-        icon.textContent = iconName;
+        icon.classList.toggle('scielo-icon-menu', iconName === 'menu');
+        icon.classList.toggle('scielo-icon-close', iconName === 'close');
       }
     }
 
