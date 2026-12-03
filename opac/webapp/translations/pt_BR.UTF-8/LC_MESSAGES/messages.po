@@ -3384,3 +3384,31 @@ msgstr "Cancelar"
 #: opac/webapp/templates/article/classic_notice.html
 msgid "Continuar"
 msgstr "Continuar"
+
+#. Accessible name for an icon-only control (DS-09).
+msgid "Página inicial"
+msgstr "Página inicial"
+
+#. Accessible name for an icon-only control (DS-09).
+msgid "Próximo fascículo"
+msgstr "Próximo fascículo"
+
+#. Accessible name for an icon-only control (DS-09).
+msgid "Fascículo anterior"
+msgstr "Fascículo anterior"
+
+#. Accessible name for an icon-only control (DS-09).
+msgid "Lista de fascículos"
+msgstr "Lista de fascículos"
+
+#. Accessible name for an icon-only control (DS-09).
+msgid "Opções do fascículo"
+msgstr "Opções do fascículo"
+
+#. Accessible name for an icon-only control (DS-09).
+msgid "Baixar lista de periódicos"
+msgstr "Baixar lista de periódicos"
+
+#. Accessible name for an icon-only control (DS-09).
+msgid "Compartilhar"
+msgstr "Compartilhar"

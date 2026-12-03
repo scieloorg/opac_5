@@ -67,17 +67,17 @@
 
       <div class="row">
         <div class="col">
-          
+
           <h2 class="h4 text-center text-md-start text-break">{% trans %}Lista de periódicos{% endtrans %}</h2>
-          
+
           <div class="scielo__levelMenu">
             <div class="container">
                <div class="row align-items-center">
                   <div class="col-6 col-sm-3 col-md-2">
-                     <a href="{{ url_for('.collection_list', status='current') }}">{% trans %}Alfabética{% endtrans %}</a>
+                     <a class="text-primary" href="{{ url_for('.collection_list', status='current') }}">{% trans %}Alfabética{% endtrans %}</a>
                   </div>
                   <div class="col-6 col-sm-3 col-md-2">
-                     <a href="{{ url_for('.collection_list_thematic', status='current') }}">{% trans %}Temática{% endtrans %}</a>
+                     <a class="text-primary" href="{{ url_for('.collection_list_thematic', status='current') }}">{% trans %}Temática{% endtrans %}</a>
                   </div>
                   <div class="col">
                      <!-- Form search periódicos -->
@@ -85,32 +85,18 @@
                         <div class="typeahead__container form-control p-0 border-0">
                            <div class="typeahead__field">
                               <div class="typeahead__query">
-                                 <input placeholder="{% trans %}Busca por periódicos{% endtrans %}" type="search" class="form-control rounded-end-0" autocomplete="off" name="tst" id="tst" data-empty-template="{{ _('Nenhum periódico encontrado para o termo: \"%(query)s\"', query='{{query}}')|forceescape }}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-label="{% trans %}Busca por periódicos{% endtrans %}">
+                                 <input placeholder="{% trans %}Busca por periódicos{% endtrans %}" type="search" class="form-control rounded-end-0" autocomplete="off" name="tst" id="tst" data-empty-template="{{ _('Nenhum periódico encontrado para o termo: \"%(query)s\"', query='{{query}}')|forceescape }}" data-results-template="{{ _('Sugestões disponíveis: %(count)s.', count='{count}')|forceescape }}" aria-label="{% trans %}Busca por periódicos{% endtrans %}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-describedby="journalSearchHelp">
                               </div>
                            </div>
                         </div>
                         <button type="button" id="clearJournalSearch" class="btn btn-secondary m-0 px-3 py-0 h-auto invisible" aria-label="{% trans %}Limpar busca de periódicos{% endtrans %}"><span aria-hidden="true">×</span></button>
                      </div>
+                     <p id="journalSearchHelp" class="small mb-0 mt-2 d-none">{% trans %}Use as setas para navegar pelas sugestões e Enter para selecionar.{% endtrans %}</p>
+                     <div id="journalSearchStatus" class="visually-hidden" role="status" aria-atomic="true"></div>
                   </div>
-                  {#
-                  <!--
-                     <li>
-                       <a href="{{ url_for('.collection_list') }}#publisher">{% trans %}Por instituição{% endtrans %}</a>
-                     </li>
-                     <li>
-                       <a href="{{ url_for('.collection_list') }}#newIssue">{% trans %}Novos números{% endtrans %}</a>
-                     </li>
-                     <li>
-                       <a href="{{ url_for('.collection_list') }}#newJournals">{% trans %}Novos períodicos{% endtrans %}</a>
-                     </li>
-                     <li>
-                       <a href="{{ analytics.urls.other }}">{% trans %}Métricas{% endtrans %}</a>
-                     </li> 
-                     -->
-                  #}
                </div>
             </div>
-          
+
         </div>
       </div>
 

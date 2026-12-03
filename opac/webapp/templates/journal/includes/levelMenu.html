@@ -6,7 +6,7 @@
   <div class="container d-none d-xl-block">
     <div class="row">
       <div class="col-md-2 col-sm-2">
-        <a href="{{ url_for('.journal_detail', url_seg=journal.url_segment) }}" class="btn scielo__btn-with-icon--left {{ mmenu.endpoint_selected(view_name='main.journal_detail') }}"><span class="material-icons-outlined">home</span> {% trans %}Home do periódico{% endtrans %}</a>
+        <a href="{{ url_for('.journal_detail', url_seg=journal.url_segment) }}" class="btn scielo__btn-with-icon--left {{ mmenu.endpoint_selected(view_name='main.journal_detail') }}"><span class="material-icons-outlined scielo-icon-home" aria-hidden="true"></span> {% trans %}Home do periódico{% endtrans %}</a>
       </div>
       <div class="col-md-7 col-sm-7">
         
@@ -24,7 +24,7 @@
               &laquo; {% trans %}Número anterior{% endtrans %}
             </a>
           {% else %}
-            <a title="{% trans %}número anterior{% endtrans %}" href="#" class="btn disabled">
+            <a title="{% trans %}número anterior{% endtrans %}" role="link" aria-disabled="true" class="btn disabled">
               &laquo; {% trans %}Número anterior{% endtrans %}
             </a>          
           {% endif %}
@@ -38,7 +38,7 @@
             </a>
           {% else %}
             {# página do periódico #}
-            <a title="{% trans %}número seguinte{% endtrans %}" href="#" class="btn disabled">
+            <a title="{% trans %}número seguinte{% endtrans %}" role="link" aria-disabled="true" class="btn disabled">
                {% trans %}Número seguinte{% endtrans %} &raquo;
             </a>
           {% endif %}
@@ -62,9 +62,9 @@
           <a href="{{ config.URL_SEARCH }}?q=*&lang={% if g.lang %}{{ g.lang[:2] }}{% endif %}&filter[journal_title][]={% if journal.title %}{{ journal.title }}{% endif %}" class="btn single"><span class="glyphBtn search"></span> {% trans %}Buscar{% endtrans %}</a>
           
           {% if journal.scielo_issn or journal.eletronic_issn or journal.print_issn %}
-            <a target="_blank" href="{{ config.METRICS_URL }}/?journal={{ journal.scielo_issn or journal.eletronic_issn or journal.print_issn }}&collection={{ config.OPAC_COLLECTION }}" class="btn scielo__btn-with-icon--left"><span class="material-icons-outlined">show_chart</span> {% trans %}Métricas{% endtrans %}</a>
+            <a target="_blank" href="{{ config.METRICS_URL }}/?journal={{ journal.scielo_issn or journal.eletronic_issn or journal.print_issn }}&collection={{ config.OPAC_COLLECTION }}" class="btn scielo__btn-with-icon--left"><span class="material-icons-outlined scielo-icon-show-chart" aria-hidden="true"></span> {% trans %}Métricas{% endtrans %}</a>
           {% else %}
-            <a target="_blank" href="{{ config.METRICS_URL }}/?collection={{ config.OPAC_COLLECTION }}" class="btn scielo__btn-with-icon--left"><span class="material-icons-outlined">show_chart</span> {% trans %}Métricas{% endtrans %}</a>
+            <a target="_blank" href="{{ config.METRICS_URL }}/?collection={{ config.OPAC_COLLECTION }}" class="btn scielo__btn-with-icon--left"><span class="material-icons-outlined scielo-icon-show-chart" aria-hidden="true"></span> {% trans %}Métricas{% endtrans %}</a>
           {% endif %}
 
         </div>
@@ -87,7 +87,7 @@
       <div class="col">
         <div class="btn-group" style="width: 100%;">
           
-          <a href="{{ url_for('.journal_detail', url_seg=journal.url_segment) }}" class="btn btn-secondary scielo__btn-with-icon--only {{ mmenu.endpoint_selected(view_name='main.journal_detail') }}"><span class="material-icons-outlined">home</span></a>
+          <a href="{{ url_for('.journal_detail', url_seg=journal.url_segment) }}" class="btn btn-secondary scielo__btn-with-icon--only {{ mmenu.endpoint_selected(view_name='main.journal_detail') }}" aria-label="{% trans %}Página inicial{% endtrans %}"><span class="material-icons-outlined scielo-icon-home" aria-hidden="true"></span></a>
           {# Todos #}
           <a href="{{ url_for('.issue_grid', url_seg=journal.url_segment) }}" class="btn btn-secondary {{ mmenu.endpoint_selected(view_name='main.issue_grid') }} {% if 'grid' in request.url_rule.rule %} active {% endif %}">
             {% trans %}Todos{% endtrans %}
@@ -96,7 +96,7 @@
           {% if journal.scielo_issn or journal.eletronic_issn or journal.print_issn %}
             <a target="_blank" href="{{ config.METRICS_URL }}/?journal={{ journal.scielo_issn or journal.eletronic_issn or journal.print_issn }}&collection={{ config.OPAC_COLLECTION }}" class="btn btn-secondary">{% trans %}Métricas{% endtrans %}</a>
           {% else %}
-            <a target="_blank" href="{{ config.METRICS_URL }}/?collection={{ config.OPAC_COLLECTION }}" class="btn single"><span class="material-icons-outlined">show_chart</span> {% trans %}Métricas{% endtrans %}</a>
+            <a target="_blank" href="{{ config.METRICS_URL }}/?collection={{ config.OPAC_COLLECTION }}" class="btn single"><span class="material-icons-outlined scielo-icon-show-chart" aria-hidden="true"></span> {% trans %}Métricas{% endtrans %}</a>
           {% endif %}
           
         </div>
@@ -110,11 +110,11 @@
           {% if previous_item %}
             {# página do sumário #}
             <a title="{% trans %}número anterior{% endtrans %}" href="{{ url_for('.issue_toc', url_seg=journal.url_segment, url_seg_issue=previous_item.url_segment) }}" class="btn btn-secondary scielo__btn-with-icon--only">
-              <span class="material-icons-outlined">navigate_before</span>
+              <span class="material-icons-outlined scielo-icon-navigate-before" aria-hidden="true"></span>
             </a>
           {% else %}
             <a title="{% trans %}número anterior{% endtrans %}" href="#" class="btn btn-secondary scielo__btn-with-icon--only disabled">
-              <span class="material-icons-outlined">navigate_before</span>
+              <span class="material-icons-outlined scielo-icon-navigate-before" aria-hidden="true"></span>
             </a>          
           {% endif %}
   
@@ -122,13 +122,13 @@
           {# Próximo #}
           {% if next_item %}
             {# página do sumário #}
-            <a href="{{ url_for('.issue_toc', url_seg=journal.url_segment, url_seg_issue=next_item.url_segment) }}" class="btn btn-secondary scielo__btn-with-icon--only">
-              <span class="material-icons-outlined">navigate_next</span>
+            <a href="{{ url_for('.issue_toc', url_seg=journal.url_segment, url_seg_issue=next_item.url_segment) }}" class="btn btn-secondary scielo__btn-with-icon--only" aria-label="{% trans %}Próximo fascículo{% endtrans %}">
+              <span class="material-icons-outlined scielo-icon-navigate-next" aria-hidden="true"></span>
             </a>
           {% else %}
             {# página do periódico #}
-            <a href="#" class="btn btn-secondary scielo__btn-with-icon--only disabled">
-              <span class="material-icons-outlined">navigate_next</span>
+            <a href="#" class="btn btn-secondary scielo__btn-with-icon--only disabled" aria-label="{% trans %}Próximo fascículo{% endtrans %}">
+              <span class="material-icons-outlined scielo-icon-navigate-next" aria-hidden="true"></span>
             </a>
           {% endif %}
 

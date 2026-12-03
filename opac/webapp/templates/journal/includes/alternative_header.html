@@ -45,10 +45,10 @@
       <div class="col-md-4 --col-md-5 menuItens">
         <ul>
           <li>
-            <a href="{{ url_for('.journal_detail', url_seg=journal.url_segment) }}" class="showTooltip" data-placement="bottom" title="{% trans %}Homepage do periódico{% endtrans %}"><span class="material-icons-outlined">home</span></a>
+            <a href="{{ url_for('.journal_detail', url_seg=journal.url_segment) }}" class="showTooltip" data-placement="bottom" title="{% trans %}Homepage do periódico{% endtrans %}"><span class="material-icons-outlined scielo-icon-home" aria-hidden="true"></span></a>
           </li>
           <li>
-            <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="material-icons-outlined">library_books</span></a>
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-label="{% trans %}Lista de fascículos{% endtrans %}"><span class="material-icons-outlined scielo-icon-library-books" aria-hidden="true"></span></a>
             <ul class="dropdown-menu" role="menu">
               <li class="dropdown-header">
                 {% trans %}Números{% endtrans %}
@@ -82,37 +82,37 @@
             </ul>
           </li>
           <li>
-            <a href="{{ config.URL_SEARCH }}?q=*&lang={% if g.lang %}{{ g.lang[:2] }}{% endif %}&filter[in][]={{config.OPAC_COLLECTION}}" class="showTooltip" data-placement="bottom" title="{% trans %}Buscar{% endtrans %}"><span class="material-icons-outlined">search</span></a>
+            <a href="{{ config.URL_SEARCH }}?q=*&lang={% if g.lang %}{{ g.lang[:2] }}{% endif %}&filter[in][]={{config.OPAC_COLLECTION}}" class="showTooltip" data-placement="bottom" title="{% trans %}Buscar{% endtrans %}"><span class="material-icons-outlined scielo-icon-search" aria-hidden="true"></span></a>
           </li>
           <li>
             {% if journal.scielo_issn or journal.eletronic_issn or journal.print_issn %}
-              <a target="_blank" href="{{ config.METRICS_URL }}/?journal={{ journal.scielo_issn or journal.eletronic_issn or journal.print_issn }}&collection={{ config.OPAC_COLLECTION }}" class="showTooltip" data-placement="bottom" title="{% trans %}Métricas{% endtrans %}"><span class="material-icons-outlined">show_chart</span></a>
+              <a target="_blank" href="{{ config.METRICS_URL }}/?journal={{ journal.scielo_issn or journal.eletronic_issn or journal.print_issn }}&collection={{ config.OPAC_COLLECTION }}" class="showTooltip" data-placement="bottom" title="{% trans %}Métricas{% endtrans %}"><span class="material-icons-outlined scielo-icon-show-chart" aria-hidden="true"></span></a>
             {% else %}
-              <a target="_blank" href="{{ config.METRICS_URL }}/?collection={{ config.OPAC_COLLECTION }}" class="showTooltip" data-placement="bottom" title="{% trans %}Métricas{% endtrans %}"><span class="material-icons-outlined">show_chart</span></a>
+              <a target="_blank" href="{{ config.METRICS_URL }}/?collection={{ config.OPAC_COLLECTION }}" class="showTooltip" data-placement="bottom" title="{% trans %}Métricas{% endtrans %}"><span class="material-icons-outlined scielo-icon-show-chart" aria-hidden="true"></span></a>
             {% endif %}
           </li>
           <li>
-            <a href="" class="dropdown-toggle" data-toggle="dropdown"><span class="material-icons-outlined">book</span></a>
+            <a href="" class="dropdown-toggle" data-toggle="dropdown" aria-label="{% trans %}Opções do fascículo{% endtrans %}"><span class="material-icons-outlined scielo-icon-book" aria-hidden="true"></span></a>
             <ul class="dropdown-menu" role="menu">
               <li class="dropdown-header">
                 {% trans %}Periódico{% endtrans %}
               </li>
               {% if journal.online_submission_url and journal.current_status == 'current' %}
                 <li>
-                  <a href="{{ journal.online_submission_url|default('', true) }}" target="_blank"><span class="material-icons-outlined">launch</span> {% trans %}Submissão de manuscritos{% endtrans %}</a>
+                  <a href="{{ journal.online_submission_url|default('', true) }}" target="_blank"><span class="material-icons-outlined scielo-icon-launch" aria-hidden="true"></span> {% trans %}Submissão de manuscritos{% endtrans %}</a>
                 </li>
               {% endif %}
               <li>
-                <a href="{{ url_for('.about_journal', url_seg=journal.url_segment) }}#about" class="scroll"><span class="material-icons-outlined">info</span> {% trans %}Sobre o periódico{% endtrans %}</a>
+                <a href="{{ url_for('.about_journal', url_seg=journal.url_segment) }}#about" class="scroll"><span class="material-icons-outlined scielo-icon-info" aria-hidden="true"></span> {% trans %}Sobre o periódico{% endtrans %}</a>
               </li>
               <li>
-                <a href="{{ url_for('.about_journal', url_seg=journal.url_segment) }}#editors" class="scroll"><span class="material-icons-outlined">help_outline</span> {% trans %}Corpo Editorial{% endtrans %}</a>
+                <a href="{{ url_for('.about_journal', url_seg=journal.url_segment) }}#editors" class="scroll"><span class="material-icons-outlined scielo-icon-help-outline" aria-hidden="true"></span> {% trans %}Corpo Editorial{% endtrans %}</a>
               </li>
               <li>
-                <a href="{{ url_for('.about_journal', url_seg=journal.url_segment) }}#instructions" class="scroll"><span class="material-icons-outlined">help_outline</span> {% trans %}Instruções aos autores{% endtrans %}</a>
+                <a href="{{ url_for('.about_journal', url_seg=journal.url_segment) }}#instructions" class="scroll"><span class="material-icons-outlined scielo-icon-help-outline" aria-hidden="true"></span> {% trans %}Instruções aos autores{% endtrans %}</a>
               </li>
               <li>
-                <a href="javascript:;" data-toggle="modal" data-target="#contactModal"><span class="material-icons-outlined">markunread</span> {% trans %}Contato{% endtrans %}</a>
+                <a href="javascript:;" data-toggle="modal" data-target="#contactModal"><span class="material-icons-outlined scielo-icon-markunread" aria-hidden="true"></span> {% trans %}Contato{% endtrans %}</a>
               </li>
             </ul>
           </li>
@@ -246,28 +246,28 @@
             {% if journal.online_submission_url and journal.current_status == 'current' %}
               <li>
                 <a href="{{ journal.online_submission_url|default('', true) }}" target="_blank" class="dropdown-item">
-                  <span class="material-icons-outlined">launch</span> {% trans %}Submissão de manuscritos{% endtrans %}
+                  <span class="material-icons-outlined scielo-icon-launch" aria-hidden="true"></span> {% trans %}Submissão de manuscritos{% endtrans %}
                 </a>
               </li>
             {% endif %}
             <li>
               <a href="{{ url_for('.about_journal', url_seg=journal.url_segment) }}#about" class="dropdown-item">
-                <span class="material-icons-outlined">info</span> {% trans %}Sobre o periódico{% endtrans %}
+                <span class="material-icons-outlined scielo-icon-info" aria-hidden="true"></span> {% trans %}Sobre o periódico{% endtrans %}
               </a>
             </li>
             <li>
               <a href="{{ url_for('.about_journal', url_seg=journal.url_segment) }}#editors" class="dropdown-item">
-                <span class="material-icons-outlined">help_outline</span> {% trans %}Corpo Editorial{% endtrans %}
+                <span class="material-icons-outlined scielo-icon-help-outline" aria-hidden="true"></span> {% trans %}Corpo Editorial{% endtrans %}
               </a>
             </li>
             <li>
               <a href="{{ url_for('.about_journal', url_seg=journal.url_segment) }}#instructions" class="dropdown-item">
-                <span class="material-icons-outlined">help_outline</span> {% trans %}Instruções aos autores{% endtrans %}
+                <span class="material-icons-outlined scielo-icon-help-outline" aria-hidden="true"></span> {% trans %}Instruções aos autores{% endtrans %}
               </a>
             </li>
             <li>
               <a href="{{ url_for('.about_journal', url_seg=journal.url_segment) }}#contact" class="dropdown-item">
-                <span class="material-icons-outlined">markunread</span> {% trans %}Contato{% endtrans %}
+                <span class="material-icons-outlined scielo-icon-markunread" aria-hidden="true"></span> {% trans %}Contato{% endtrans %}
               </a>
             </li>
           </ul>

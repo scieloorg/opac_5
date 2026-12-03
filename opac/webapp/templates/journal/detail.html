@@ -8,7 +8,7 @@
       <div class="col ps-0">
 
         <ol class="breadcrumb mb-0 ps-0">
-          <li class="breadcrumb-item"><a href="{{ url_for('.collection_list', status='current') }}"><span class="material-icons-outlined">navigate_before</span> {% trans %}Periódicos{% endtrans %}</a></li>
+          <li class="breadcrumb-item"><a href="{{ url_for('.collection_list', status='current') }}"><span class="material-icons-outlined scielo-icon-navigate-before" aria-hidden="true"></span> {% trans %}Periódicos{% endtrans %}</a></li>
         </ol>
 
       </div>
@@ -28,7 +28,7 @@
         <div class="col">
 
           <ol class="breadcrumb mb-0 ps-0">
-            <li class="breadcrumb-item"><a href="{{ url_for('.index') }}" alt="{% trans %}Home{% endtrans %}"><span class="material-icons-outlined">home</span></a></li>
+            <li class="breadcrumb-item"><a href="{{ url_for('.index') }}" alt="{% trans %}Home{% endtrans %}" aria-label="{% trans %}Página inicial{% endtrans %}"><span class="material-icons-outlined scielo-icon-home" aria-hidden="true"></span></a></li>
             <li class="breadcrumb-item"><a href="{{ url_for('.collection_list', status='current') }}">{% trans %}Periódicos{% endtrans %}</a></li>
             <li class="breadcrumb-item">{{ journal.title }}</li>
           </ol>
@@ -108,9 +108,9 @@
           <h2 class="scielo__text-title--4">
             Press-releases
             {% if g.lang != "pt_BR" %}
-              <a href="{{ config.URL_BLOG_PRESSRELEASE }}/{{ g.lang }}/blog/category/press-releases/{{ journal.acronym }}/feed/" target="_blank" data-toggle="tooltip" data-original-title="{% trans %}RSS dos Press Releases mais recentes desse periódico{% endtrans %}"><span class="material-icons-outlined">rss_feed</span></a>
+              <a href="{{ config.URL_BLOG_PRESSRELEASE }}/{{ g.lang }}/blog/category/press-releases/{{ journal.acronym }}/feed/" target="_blank" data-toggle="tooltip" data-original-title="{% trans %}RSS dos Press Releases mais recentes desse periódico{% endtrans %}"><span class="material-icons-outlined scielo-icon-rss-feed" aria-hidden="true"></span></a>
             {% else %}
-              <a href="{{ config.URL_BLOG_PRESSRELEASE }}/blog/category/press-releases/{{ journal.acronym }}/feed/" target="_blank" data-toggle="tooltip" data-original-title="{% trans %}RSS dos Press Releases mais recentes desse periódico{% endtrans %}"><span class="material-icons-outlined">rss_feed</span></a>
+              <a href="{{ config.URL_BLOG_PRESSRELEASE }}/blog/category/press-releases/{{ journal.acronym }}/feed/" target="_blank" data-toggle="tooltip" data-original-title="{% trans %}RSS dos Press Releases mais recentes desse periódico{% endtrans %}"><span class="material-icons-outlined scielo-icon-rss-feed" aria-hidden="true"></span></a>
             {% endif %}
           </h2>  
           
@@ -200,8 +200,8 @@
       <div class="row">
         <div class="col">
           <!--
-          <a href="javascript:window.print();" class="sharePrint showTooltip" data-placement="top" title="{% trans %}Imprimir{% endtrans %}"><i class="material-icons-outlined">print</i></a>
-          <a href="{{ url_for('main.journal_feed', url_seg=journal.url_segment)}}" class="showTooltip" data-placement="top" title="{% trans %}RSS do número mais recente do periódico{% endtrans %}" target="_blank"><i class="material-icons-outlined">rss_feed</i></a>
+          <a href="javascript:window.print();" class="sharePrint showTooltip" data-placement="top" title="{% trans %}Imprimir{% endtrans %}"><i class="material-icons-outlined scielo-icon-print" aria-hidden="true"></i></a>
+          <a href="{{ url_for('main.journal_feed', url_seg=journal.url_segment)}}" class="showTooltip" data-placement="top" title="{% trans %}RSS do número mais recente do periódico{% endtrans %}" target="_blank"><i class="material-icons-outlined scielo-icon-rss-feed" aria-hidden="true"></i></a>
           <span class="divisor"></span>
           {% trans %}Compartilhe{% endtrans %}
           <a href="" class="share_modal_id showTooltip" data-placement="top" title="{% trans %}Enviar link por e-mail{% endtrans %}"><span class="glyphBtn sendMail"></span></a>
@@ -291,9 +291,9 @@
               <h2 class="scielo__text-title--4">
                 Press-releases
                 {% if g.lang != "pt_BR" %}
-                  <a href="{{ config.URL_BLOG_PRESSRELEASE }}/{{ g.lang }}/blog/category/press-releases/{{ journal.acronym }}/feed/" target="_blank" data-toggle="tooltip" data-original-title="{% trans %}RSS dos Press Releases mais recentes desse periódico{% endtrans %}"><span class="material-icons-outlined">rss_feed</span></a>
+                  <a href="{{ config.URL_BLOG_PRESSRELEASE }}/{{ g.lang }}/blog/category/press-releases/{{ journal.acronym }}/feed/" target="_blank" data-toggle="tooltip" data-original-title="{% trans %}RSS dos Press Releases mais recentes desse periódico{% endtrans %}"><span class="material-icons-outlined scielo-icon-rss-feed" aria-hidden="true"></span></a>
                 {% else %}
-                  <a href="{{ config.URL_BLOG_PRESSRELEASE }}/blog/category/press-releases/{{ journal.acronym }}/feed/" target="_blank" data-toggle="tooltip" data-original-title="{% trans %}RSS dos Press Releases mais recentes desse periódico{% endtrans %}"><span class="material-icons-outlined">rss_feed</span></a>
+                  <a href="{{ config.URL_BLOG_PRESSRELEASE }}/blog/category/press-releases/{{ journal.acronym }}/feed/" target="_blank" data-toggle="tooltip" data-original-title="{% trans %}RSS dos Press Releases mais recentes desse periódico{% endtrans %}"><span class="material-icons-outlined scielo-icon-rss-feed" aria-hidden="true"></span></a>
                 {% endif %}
               </h2>  
               

@@ -161,8 +161,7 @@
     btnAccessibilityBar.accessKey = accessKey;
 
     const icon = document.createElement("i");
-    icon.classList.add("material-icons-outlined", "mt-1");
-    icon.textContent = "accessibility_new";
+    icon.classList.add("material-icons-outlined", "mt-1", "scielo-icon-accessibility-new");
     icon.setAttribute("aria-hidden", "true");
     btnAccessibilityBar.appendChild(icon);
 
@@ -199,7 +198,8 @@
     } else if (el.iconClass && typeof el.iconClass === "string") {
       const icon = document.createElement("i");
       icon.className = el.iconClass;
-      icon.textContent = el.icon;
+      icon.classList.add("scielo-icon-" + el.icon.replace(/_/g, "-"));
+      icon.setAttribute("aria-hidden", "true");
       wrapIcon.appendChild(icon);
     } else {
       wrapIcon.textContent = el.icon;

@@ -19,10 +19,12 @@
                         <label for="q-field" class="visually-hidden">
                           {% trans %}Entre uma ou mais palavras{% endtrans %}
                         </label>
-                        <textarea id="q-field" name="q[]" placeholder="{% trans %}Entre uma ou mais palavras{% endtrans %}" rows="1" class="form-control"></textarea>
-                        <button type="button" class="clearIptText btn btn-link text-secondary px-2 mb-0" aria-label="{{ _('Limpar expressão')|forceescape }}" title="{{ _('Limpar expressão')|forceescape }}" style="display: none;">
-                          <span class="material-icons-outlined" aria-hidden="true">clear</span>
+                        <div class="position-relative flex-grow-1">
+                        <textarea id="q-field" name="q[]" placeholder="{% trans %}Entre uma ou mais palavras{% endtrans %}" rows="1" class="form-control w-100 pe-5"></textarea>
+                        <button type="button" class="clearIptText btn btn-link position-absolute top-0 end-0 bg-transparent text-reset px-1 py-1 mb-0 h-auto lh-1" aria-label="{{ _('Limpar expressão')|forceescape }}" title="{{ _('Limpar expressão')|forceescape }}" style="display: none;">
+                          <span class="material-icons-outlined scielo-icon-clear" aria-hidden="true"></span>
                         </button>
+                        </div>
                           
                           <div class="input-group-append">
                             <select name="index[]" class="form-select" aria-label="{% trans %}Índice de busca{% endtrans %}">
@@ -64,7 +66,7 @@
 
           </div>
           <div class="col-12 col-md-4 col-lg-2 d-grid gap-2">
-              <input type="submit" value="{% trans %}Buscar{% endtrans %}" class="btn btn-primary">
+              <button type="submit" class="btn btn-primary">{% trans %}Buscar{% endtrans %}</button>
           </div>
       </div>
     </form>

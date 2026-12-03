@@ -7,6 +7,10 @@
     margin: 0;
     min-width: auto;
   }
+  .collectionSearch::placeholder {
+    color: inherit;
+    opacity: 1;
+  }
   .typeahead__field input{
     border-radius: 4px;
   }
@@ -78,7 +82,7 @@
           <div class="col-3">
             <div class="d-none d-lg-block mt-4 text-end">
               <a href="{{ url_for('.about_collection') }}" class="onlineSubmission d-none d-lg-block">
-                <span class="material-icons-outlined">info</span>
+                <span class="material-icons-outlined scielo-icon-info" aria-hidden="true"></span>
                 {% trans %}Sobre{% endtrans %} {{ coll_macro.get_collection_name() }}
               </a>
             </div>

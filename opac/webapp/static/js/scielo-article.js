@@ -303,6 +303,7 @@ var Article = {
 		downloadOpt.css("width",downloadOptW+"%");
 
 		Article.fechaAutores();
+		Article.syncCollapsedAuthorButtons();
 
 		// Global variable shared on mouseenter event and clipboard
 		var hasEncodedTheURL = false;
@@ -500,6 +501,28 @@ var Article = {
 	},
 	Bindings: function(ctn) {
 		if(typeof ctn == "undefined") ctn = ".article";
+	},
+	syncCollapsedAuthorButtons: function() {
+		document.querySelectorAll("details.authors-collapse").forEach(function(list) {
+			if(list.scieloAuthorButtonsInitialized) return;
+			list.scieloAuthorButtonsInitialized = true;
+
+			var buttons = Array.prototype.map.call(
+				list.querySelectorAll(".author-list__hidden button[data-author-index]"),
+				function(button) {
+					return { element: button, originallyDisabled: button.disabled };
+				}
+			);
+
+			function syncDisabledState() {
+				buttons.forEach(function(button) {
+					button.element.disabled = button.originallyDisabled || !list.open;
+				});
+			}
+
+			list.addEventListener("toggle", syncDisabledState);
+			syncDisabledState();
+		});
 	},
 	fechaAutores: function() {
 

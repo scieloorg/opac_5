@@ -1,0 +1,5 @@
+<div class="input-group input-group-sm h-auto">
+  <label for="{{ journal_filter_id }}" class="input-group-text fw-normal mb-0">{% trans %}Filtrar periódicos{% endtrans %}</label>
+  <input id="{{ journal_filter_id }}" type="text" class="form-control form-control-sm collectionSearch" placeholder="{% trans %}Digite o nome do periódico{% endtrans %}">
+</div>
+<div id="journalFilterStatus" class="visually-hidden" role="status" aria-atomic="true" data-results-template="{{ _('Periódicos encontrados: %(count)s.', count='{count}')|forceescape }}"></div>

@@ -27,34 +27,33 @@
         <!-- Alpha -->
         <div class="tab-pane active collectionListStart" id="alpha">
             <!-- Alpha content -->
-                <div class="row collectionListSearch">
-                  <div class="col-12 col-sm-12 col-md-7">
+                <div class="row collectionListSearch align-items-center gy-2">
+                  <div class="col-12 col-lg-6">
                     
-                    <ul class="nav nav-pills">
+                    <ul class="nav nav-pills mb-0">
                       <li class="nav-item" role="presentation">
-                        <a class="btn btn-sm btn-secondary {% if query_filter == '' %}active {% endif %}" href="{{ url_for('.collection_list') }}">
+                        <a class="btn btn-sm btn-secondary mb-0 {% if query_filter == '' %}active {% endif %}" href="{{ url_for('.collection_list') }}">
                             {% trans %}Todos{% endtrans %}
                         </a> 
                       </li>
                       <li class="nav-item" role="presentation">
-                        <a class="ms-1 btn btn-sm btn-secondary {% if query_filter == 'current' %}active {% endif %} scielo__btn-with-icon--left" href="{{ url_for('.collection_list', status='current') }}">
+                        <a class="ms-1 btn btn-sm btn-secondary mb-0 {% if query_filter == 'current' %}active {% endif %} scielo__btn-with-icon--left" href="{{ url_for('.collection_list', status='current') }}">
                           <span class="lbl-corrente">
-                            <span class="material-icons" style="color:#1e7c32">fiber_manual_record</span> {% trans %}Ativos{% endtrans %}</span>
+                            <span class="material-icons scielo-icon-fiber-manual-record scielo-icon-status-active" aria-hidden="true"></span> {% trans %}Ativos{% endtrans %}</span>
                         </a> 
                       </li>
                       <li class="nav-item" role="presentation">
-                        <a class="ms-1 btn btn-sm btn-secondary {% if query_filter == 'no-current' %}active {% endif %} scielo__btn-with-icon--left" href="{{ url_for('.collection_list', status='no-current') }}">
-                          <span class="lbl-nao-corrente"><span class="material-icons" style="color: #c63800;">fiber_manual_record</span> {% trans %}Descontinuados{% endtrans %}</span>
+                        <a class="ms-1 btn btn-sm btn-secondary mb-0 {% if query_filter == 'no-current' %}active {% endif %} scielo__btn-with-icon--left" href="{{ url_for('.collection_list', status='no-current') }}">
+                          <span class="lbl-nao-corrente"><span class="material-icons scielo-icon-fiber-manual-record scielo-icon-status-inactive" aria-hidden="true"></span> {% trans %}Descontinuados{% endtrans %}</span>
                         </a> 
                       </li>
                     </ul>
                   </div>
 
-                  <div class="col-12 col-sm-12 col-md-5">
-                    <label for="q-field-journal" class="visually-hidden">
-                      {% trans %}Digite para filtrar a lista{% endtrans %}
-                    </label>
-                    <input id="q-field-journal" type="text" class="form-control form-control-sm collectionSearch" placeholder="{% trans %}Digite para filtrar a lista{% endtrans %}"/>
+                  <div class="col-12 col-lg-6">
+                    {% with journal_filter_id="q-field-journal" %}
+                      {% include "collection/includes/journal_list_filter.html" %}
+                    {% endwith %}
                   </div>
                 </div>
 
@@ -67,8 +66,8 @@
                           {% trans %}Títulos{% endtrans %} <small class="collectionListTotalInfo"></small>
                         </th>
                         <th class="pe-0">
-                          <button id="btnGroupDropDownload" type="button" class="btn btn-sm btn-secondary scielo__btn-with-icon--only dropdown-toggle mb-0 float-end d-print-none" data-bs-toggle="dropdown" aria-expanded="false">
-                            <span class="material-icons-outlined">download</span>
+                          <button id="btnGroupDropDownload" type="button" class="btn btn-sm btn-secondary scielo__btn-with-icon--only dropdown-toggle mb-0 float-end d-print-none" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{% trans %}Baixar lista de periódicos{% endtrans %}">
+                            <span class="material-icons-outlined scielo-icon-download" aria-hidden="true"></span>
                           </button>
                           <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="btnGroupDropDownload">
                             <li>
