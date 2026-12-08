@@ -1305,7 +1305,7 @@ def article_detail(url_seg, url_seg_issue, url_seg_article, lang_code=""):
 
 @main.route("/j/<string:url_seg>/a/<string:article_pid_v3>/")
 @main.route("/j/<string:url_seg>/a/<string:article_pid_v3>/<string:part>/")
-@cache.cached(key_prefix=cache_key_with_lang)
+@cache.cached(key_prefix=cache_key_with_lang_with_qs)
 def article_detail_v3(url_seg, article_pid_v3, part=None):
     requested_lang = request.args.get("lang", type=str) or None
     qs_format = request.args.get("format", "html", type=str)
