@@ -2,7 +2,7 @@
 import datetime
 import unittest
 
-from flask import current_app
+from flask import current_app, render_template_string
 
 from .base import BaseTestCase
 
@@ -119,6 +119,34 @@ class TestDatetimeFilter(BaseTestCase):
         with current_app.app_context():
             with self.assertRaises(AttributeError):
                 self.datetimefilter(None)
+
+
+class TestProxySsmResourceUrl(BaseTestCase):
+    def _render(self, url):
+        return render_template_string(
+            "{% import 'macros/images.html' as cimages %}"
+            "{{ cimages.proxy_ssm_resource_url(url) }}",
+            url=url,
+        )
+
+    def test_core_logo_becomes_local_path(self):
+        with current_app.app_context():
+            rendered = self._render(
+                "https://core.scielo.org//media/original_images/adp_logo.gif"
+            )
+        self.assertEqual(rendered.strip(), "/media/original_images/adp_logo.gif")
+
+    def test_ssm_assets_url_stays_on_the_ssm_path(self):
+        with current_app.app_context():
+            rendered = self._render(
+                "https://ssm.scielo.org/media/assets/img/revistas/csp/logo.jpg"
+            )
+        self.assertEqual(rendered.strip(), "/media/assets/img/revistas/csp/logo.jpg")
+
+    def test_other_host_is_left_unchanged(self):
+        url = "http://cadernos.ensp.fiocruz.br/csp/logo.jpeg"
+        with current_app.app_context():
+            self.assertEqual(self._render(url).strip(), url)
 
 
 if __name__ == '__main__':

@@ -1184,6 +1184,16 @@ class MiscRoutesCoverageTests(MainViewsCoverageMixin, BaseTestCase):
             response = self.client.get(url_for("main.download_file_by_filename", filename="x.png"))
             self.assertEqual(response.status_code, 200)
 
+    @patch("webapp.main.views.utils.fetch_data", return_value=b"GIF89a")
+    def test_core_original_image_proxy(self, mock_fetch):
+        with current_app.app_context():
+            response = self.client.get("/media/original_images/adp_logo.gif")
+            self.assertStatus(response, 200)
+            self.assertEqual(response.data, b"GIF89a")
+            mock_fetch.assert_called_once_with(
+                "https://core.scielo.org/media/original_images/adp_logo.gif"
+            )
+
     def test_author_production_redirect_variants(self):
         with current_app.app_context():
             previous = current_app.config["URL_SEARCH"]

@@ -1532,6 +1532,22 @@ def media_assets_proxy(relative_media_path):
     return get_content_from_ssm(resource_ssm_path)
 
 
+@main.route("/media/original_images/<path:relative_path>")
+@cache.cached(key_prefix=cache_key_with_lang)
+def core_original_image_proxy(relative_path):
+    url = "https://{0}/media/original_images/{1}".format(
+        current_app.config["CORE_DOMAIN"], relative_path
+    )
+    mimetype, __ = mimetypes.guess_type(url)
+    try:
+        payload = utils.fetch_data(url)
+    except utils.NonRetryableError:
+        abort(404, _("Recurso não encontrado"))
+    except utils.RetryableError:
+        abort(500, _("Erro inesperado"))
+    return Response(payload, mimetype=mimetype)
+
+
 @main.route("/article/ssm/content/raw/")
 @cache.cached(key_prefix=cache_key_with_lang_with_qs)
 def article_ssm_content_raw():
