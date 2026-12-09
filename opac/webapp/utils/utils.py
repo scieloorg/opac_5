@@ -829,13 +829,12 @@ def extract_section(html_content, class_name):
 
 def fetch_and_extract_section(collection_acronym, journal_acronym, language):
     """
-    Busca e extrai seção "journalContent" localizada no core.scielo.org
+    Busca e extrai a seção "journalContent" no domínio do Core.
     """
     class_name = "journalContent"
     lang = normalize_lang_portuguese(language)
-    url = (
-        f"http://core.scielo.org/{lang}/journal/{collection_acronym}/{journal_acronym}/"
-    )
+    domain = current_app.config["CORE_DOMAIN"]
+    url = f"http://{domain}/{lang}/journal/{collection_acronym}/{journal_acronym}/"
 
     content = fetch_data(url=url)
 
