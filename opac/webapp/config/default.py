@@ -118,6 +118,7 @@ import ast
         - OPAC_SSM_PORT: Porta de conexão com o SSM. Ex. '8000'. (default: '80')
         - OPAC_SSM_MEDIA_PATH: Path da pasta media do assests no SSM. Ex. '/media/assets/' -  (default: '/media/assets/')
         - OPAC_SSM_XML_URL_REWRITE: Troca o scheme + authority da URL armazenada em Article.xml por `OPAC_SSM_SCHEME + '://' + OPAC_SSM_DOMAIN + ':' + OPAC_SSM_PORT`. Variável booleana: 'False' (default: 'True')
+        - OPAC_CORE_DOMAIN: Domínio do Core. Ex. 'core.scielo.org' (default: 'core.scielo.org')
 
       - Requisições HTTP:
         - OPAC_FETCH_DATA_TIMEOUT: timeout em segundos para requisições feitas por fetch_data, incluindo SSM/Kernel. (default: 10)
@@ -508,6 +509,7 @@ SSM_DOMAIN = os.environ.get("OPAC_SSM_DOMAIN", "homolog.ssm.scielo.org")
 SSM_PORT = os.environ.get("OPAC_SSM_PORT", "443")
 SSM_MEDIA_PATH = os.environ.get("OPAC_SSM_MEDIA_PATH", "/media/assets/")
 SSM_XML_URL_REWRITE = os.environ.get("OPAC_SSM_XML_URL_REWRITE", "True") == "True"
+CORE_DOMAIN = os.environ.get("OPAC_CORE_DOMAIN", "core.scielo.org")
 SSM_ARTICLE_ASSETS_OR_RENDITIONS_URL_REWRITE = SSM_XML_URL_REWRITE
 FETCH_DATA_TIMEOUT = int(os.environ.get("OPAC_FETCH_DATA_TIMEOUT", 10))
 

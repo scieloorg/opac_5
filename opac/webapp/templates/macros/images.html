@@ -50,6 +50,8 @@
 {% macro proxy_ssm_resource_url(ssm_url) -%}
     {%- if ssm_url.startswith('http') and config['SSM_MEDIA_PATH'] in ssm_url -%}
         {{ config['SSM_MEDIA_PATH'] }}{{ ssm_url.split(config['SSM_MEDIA_PATH'])[1] }}
+    {%- elif ssm_url.startswith('http') and '://' ~ config['CORE_DOMAIN'] in ssm_url and '/media/' in ssm_url -%}
+        {{ ssm_url.split(config['CORE_DOMAIN'])[1]|replace('//', '/') }}
     {%- else -%}
         {{ ssm_url }}
     {%- endif -%}
