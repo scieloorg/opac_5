@@ -1516,12 +1516,20 @@ def get_articles_by_date_range(
     journal_id=None,
     journal_acronym=None,
     order_by=("pid",),
+    after=None,
 ):
     """
     Retorna artigos criados ou atualizados durante o período entre start_date e end_date,
     ordenados pelos campos de ``order_by``.
+
+    ``after``: ``(updated, _id)``; retorna só os artigos posteriores a esse
+    ponto na ordem ``updated``, ``_id`` (paginação por chave; usar com
+    ``order_by=("updated", "_id")``).
     """
     query = Q(updated__gte=begin_date) & Q(updated__lte=end_date)
+    if after:
+        updated, _id = after
+        query = query & (Q(updated__gt=updated) | (Q(updated=updated) & Q(_id__gt=_id)))
     if journal_acronym:
         journal = get_journal_by_acron(journal_acronym)
         if not journal:

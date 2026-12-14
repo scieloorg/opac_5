@@ -867,3 +867,83 @@ class RestAPICounterDictV2TestCase(BaseTestCase):
                     datetime.datetime.now() - end, datetime.timedelta(minutes=1)
                 )
                 self.assertEqual(data["dictionary_date"], data["end_date"])
+
+    def _make_articles_with_same_updated(self):
+        # art-1 e art-2 com o mesmo updated; art-3 depois
+        journal = makeOneJournal({"_id": "1111-1111", "acronym": "jrn-a"})
+        for aid, minute in (("art-2", 1), ("art-1", 1), ("art-3", 2)):
+            makeOneArticle({
+                "_id": aid,
+                "aid": aid,
+                "journal": journal,
+                "updated": datetime.datetime(2024, 1, 31, 10, minute, 0),
+            })
+
+    def _get_cursor_page(self, client, cursor, limit=1):
+        response = client.get(
+            url_for(
+                "restapi_v2.router_counter_dicts_v2",
+                begin_date="2024-01-31",
+                end_date="2024-02-01",
+                limit=limit,
+                cursor=cursor,
+            ),
+        )
+        self.assertEqual(response.status_code, 200)
+        return response.get_json()
+
+    def test_counter_dict_v2_cursor_goes_through_all_documents(self):
+        with current_app.app_context():
+            self._make_articles_with_same_updated()
+            with self.client as client:
+                aids = []
+                cursor = ""
+                while cursor is not None:
+                    data = self._get_cursor_page(client, cursor)
+                    aids.extend(d["aid"] for d in data["documents"])
+                    cursor = data["next_cursor"]
+                # mesmo updated: desempata por _id, sem pular nem repetir
+                self.assertEqual(aids, ["art-1", "art-2", "art-3"])
+
+    def test_counter_dict_v2_cursor_next_cursor_is_null_on_the_last_page(self):
+        with current_app.app_context():
+            self._make_articles_with_same_updated()
+            with self.client as client:
+                data = self._get_cursor_page(client, "", limit=3)
+                self.assertEqual(len(data["documents"]), 3)
+                self.assertIsNone(data["next_cursor"])
+
+    def test_counter_dict_v2_cursor_is_not_shifted_by_updated_documents(self):
+        with current_app.app_context():
+            self._make_articles_with_same_updated()
+            with self.client as client:
+                first = self._get_cursor_page(client, "")
+                self.assertEqual([d["aid"] for d in first["documents"]], ["art-1"])
+                # art-1 é atualizado durante a coleta e sai da janela
+                models.Article.objects(_id="art-1").update_one(
+                    set__updated=datetime.datetime(2024, 3, 1)
+                )
+                second = self._get_cursor_page(client, first["next_cursor"])
+                self.assertEqual([d["aid"] for d in second["documents"]], ["art-2"])
+
+    def test_counter_dict_v2_without_cursor_has_no_next_cursor(self):
+        with current_app.app_context():
+            self._make_articles_with_same_updated()
+            with self.client as client:
+                response = client.get(
+                    url_for(
+                        "restapi_v2.router_counter_dicts_v2",
+                        begin_date="2024-01-31",
+                        end_date="2024-02-01",
+                    ),
+                )
+                self.assertNotIn("next_cursor", response.get_json())
+
+    def test_counter_dict_v2_rejects_invalid_cursor(self):
+        with current_app.app_context():
+            with self.client as client:
+                response = client.get(
+                    url_for("restapi_v2.router_counter_dicts_v2", cursor="x!")
+                )
+                self.assertEqual(response.status_code, 400)
+                self.assertTrue(response.get_json()["failed"])

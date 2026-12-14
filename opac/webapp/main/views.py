@@ -2129,6 +2129,14 @@ def router_counter_dicts_v2():
     - datas da resposta (inclusive `created` e `updated` de cada artigo)
       em formato ISO 8601 com microssegundos.
 
+    Paginação por cursor (opcional): com o parâmetro `cursor` (vazio para
+    começar), `page` é ignorado, `documents` é ordenada por `updated` e
+    `_id`, e a resposta traz `next_cursor`, a passar no `cursor` da
+    requisição seguinte (`null` quando não há mais documentos). A posição
+    não depende do número da página: um documento atualizado durante a
+    coleta sai da janela sem deslocar os demais. `total` e `pages` contam os
+    documentos a partir do cursor.
+
     Limitação: o MongoDB (BSON) armazena datas com precisão de milissegundos.
     Por isso `created` e `updated` dos artigos sempre terminam em `000` nos
     microssegundos (ex.: 2024-01-31T10:30:15.654000), mesmo que tenham sido
@@ -2167,8 +2175,19 @@ def router_counter_dicts_v2():
             400,
         )
 
+    cursor = request.args.get("cursor", type=str)
+    after = None
+    if cursor:
+        try:
+            after = counter_dict.decode_cursor(cursor)
+        except ValueError as e:
+            return (
+                jsonify({"failed": True, "error": "invalid cursor: {}".format(e)}),
+                400,
+            )
+
     page = request.args.get("page", type=int)
-    if not page:
+    if not page or cursor is not None:
         page = 1
 
     limit = request.args.get("limit", type=int)
@@ -2195,11 +2214,21 @@ def router_counter_dicts_v2():
         limit,
         journal_id=journal_id,
         journal_acronym=journal_acronym,
-        order_by=("updated", "publication_date", "pid"),
+        order_by=(
+            counter_dict.CURSOR_ORDER_BY
+            if cursor is not None
+            else ("updated", "publication_date", "pid")
+        ),
+        after=after,
     )
-    results["documents"] = [
-        counter_dict.get_article_data(a) for a in articles.items
-    ]
+    items = list(articles.items)
+    results["documents"] = [counter_dict.get_article_data(a) for a in items]
+    if cursor is not None:
+        results["next_cursor"] = (
+            counter_dict.encode_cursor(items[-1])
+            if articles.has_next
+            else None
+        )
 
     results["total"] = articles.total
     results["pages"] = articles.pages

@@ -1,7 +1,11 @@
 """
 Funções auxiliares da versão 2 do endpoint counter_dict (/api/v2/counter_dict).
 """
+import base64
 from datetime import datetime, timedelta, timezone
+
+# ordem da listagem com cursor: updated e, para desempatar, _id
+CURSOR_ORDER_BY = ("updated", "_id")
 
 
 def parse_datetime(value):
@@ -36,6 +40,31 @@ def isoformat_microseconds(value):
     if isinstance(value, datetime):
         return value.isoformat(timespec="microseconds")
     return value
+
+
+def encode_cursor(article):
+    """
+    Cursor (string opaca) que aponta para logo depois de ``article`` na
+    ordem ``CURSOR_ORDER_BY``.
+    """
+    value = "{}|{}".format(isoformat_microseconds(article.updated), article._id)
+    return base64.urlsafe_b64encode(value.encode("utf-8")).decode("ascii")
+
+
+def decode_cursor(cursor):
+    """
+    Retorna ``(updated, _id)`` do cursor criado por ``encode_cursor``.
+    Levanta ``ValueError`` se o cursor for inválido.
+    """
+    try:
+        value = base64.urlsafe_b64decode(cursor.encode("ascii")).decode("utf-8")
+        updated, _id = value.split("|", 1)
+        updated = datetime.fromisoformat(updated)
+    except (ValueError, UnicodeError):
+        raise ValueError(cursor)
+    if not _id:
+        raise ValueError(cursor)
+    return updated, _id
 
 
 def get_article_data(article):
