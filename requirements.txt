@@ -70,7 +70,7 @@ rq-scheduler==0.13.1
 rq-scheduler-dashboard==0.0.2
 sgmllib3k==1.0.0
 six==1.17.0
-soupsieve==2.8.4
+soupsieve==4.0
 SQLAlchemy==2.0.36
 SQLAlchemy-Utils==0.41.2
 text-unidecode==1.3
