@@ -1,4 +1,4 @@
-FROM python:3.11.0-alpine
+FROM python:3.11.18-alpine3.24
 ENV PYTHONUNBUFFERED 1
 
 # Build-time metadata as defined at http://label-schema.org
@@ -20,17 +20,20 @@ LABEL org.label-schema.build-date=$OPAC_BUILD_DATE \
       org.label-schema.version=$OPAC_WEBAPP_VERSION \
       org.label-schema.schema-version="1.0"
 
-RUN apk --update add --no-cache \
+RUN apk upgrade --no-cache && apk add --no-cache \
     git gcc build-base zlib-dev jpeg-dev \
-    curl libxml2-dev libxslt-dev py3-lxml libffi-dev
+    freetype-dev lcms2-dev libwebp-dev libavif-dev libxcb-dev openjpeg-dev tiff-dev \
+    curl libxml2-dev libxslt-dev libffi-dev
 
 COPY . /app
 WORKDIR /app
 
-RUN pip install --upgrade pip
-
-RUN pip --no-cache-dir install -U pip && \
-    pip --no-cache-dir install -r /app/requirements.txt
+# Install and verify dependencies before removing the installer from production.
+RUN python -m pip install --no-cache-dir --upgrade pip && \
+    python -m pip install --no-cache-dir -r /app/requirements.txt && \
+    python -m pip check && \
+    python -m pip uninstall -y pip && \
+    rm -rf /usr/local/lib/python3.11/ensurepip
 
 RUN sed -i 's/\r//' start_worker.sh \
     && sed -i 's/\r//' start_scheduler.sh \
