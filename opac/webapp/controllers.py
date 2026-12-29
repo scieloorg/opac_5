@@ -16,7 +16,7 @@ from datetime import datetime
 from uuid import uuid4
 
 import csv
-import tweepy
+from requests_oauthlib import OAuth1
 import xlsxwriter
 from flask import current_app, url_for
 from flask_babel import gettext as _
@@ -133,44 +133,37 @@ def get_current_collection():
 
 
 def get_collection_tweets():
-    tweets = []
+    credentials = (
+        current_app.config["TWITTER_CONSUMER_KEY"],
+        current_app.config["TWITTER_CONSUMER_SECRET"],
+        current_app.config["TWITTER_ACCESS_TOKEN"],
+        current_app.config["TWITTER_ACCESS_TOKEN_SECRET"],
+    )
+    if not all(credentials):
+        return []
 
-    consumer_key = current_app.config["TWITTER_CONSUMER_KEY"]
-    consumer_secret = current_app.config["TWITTER_CONSUMER_SECRET"]
-
-    access_token = current_app.config["TWITTER_ACCESS_TOKEN"]
-    access_token_secret = current_app.config["TWITTER_ACCESS_TOKEN_SECRET"]
-
-    if all([consumer_key, consumer_secret, access_token, access_token_secret]):
-        try:
-            auth = tweepy.OAuthHandler(consumer_key, consumer_secret)
-            auth.set_access_token(access_token, access_token_secret)
-
-            api = tweepy.API(auth, timeout=2)
-            public_tweets = api.user_timeline(tweet_mode="extended", count=10)
-        except:
-            return []
-        else:
-            try:
-                return [
-                    {
-                        "id": tweet.id,
-                        "screen_name": tweet.user.screen_name,
-                        "full_text": tweet.full_text,
-                        "media_url_https": (
-                            tweet.entities["media"][0]["media_url_https"]
-                            if "media" in tweet.entities
-                            else ""
-                        ),
-                    }
-                    for tweet in public_tweets
-                ]
-
-            except AttributeError:
-                return []
-
-    else:
-        # falta pelo menos uma credencial do twitter
+    try:
+        response = requests.get(
+            "https://api.twitter.com/1.1/statuses/user_timeline.json",
+            auth=OAuth1(*credentials),
+            params={"tweet_mode": "extended", "count": 10},
+            timeout=2,
+        )
+        response.raise_for_status()
+        return [
+            {
+                "id": tweet["id"],
+                "screen_name": tweet["user"]["screen_name"],
+                "full_text": tweet["full_text"],
+                "media_url_https": (
+                    tweet["entities"]["media"][0]["media_url_https"]
+                    if tweet["entities"].get("media")
+                    else ""
+                ),
+            }
+            for tweet in response.json()
+        ]
+    except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError):
         return []
 
 

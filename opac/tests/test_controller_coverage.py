@@ -40,36 +40,37 @@ class CollectionCoverageTests(BaseTestCase):
         finally:
             current_app.config["OPAC_COLLECTION"] = previous
 
-    @patch("webapp.controllers.tweepy.API")
-    @patch("webapp.controllers.tweepy.OAuthHandler")
-    def test_get_collection_tweets_returns_parsed_tweets(self, mock_auth_cls, mock_api_cls):
-        tweet = Mock()
-        tweet.id = 99
-        tweet.user.screen_name = "scielo"
-        tweet.full_text = "tweet body"
-        tweet.entities = {"media": [{"media_url_https": "https://img.test/t.png"}]}
-
-        mock_api = mock_api_cls.return_value
-        mock_api.user_timeline.return_value = [tweet]
-
+    @patch("webapp.controllers.requests.get")
+    def test_get_collection_tweets_returns_parsed_tweets(self, mock_get):
+        tweet = {
+            "id": 99,
+            "user": {"screen_name": "scielo"},
+            "full_text": "tweet body",
+            "entities": {"media": [{"media_url_https": "https://img.test/t.png"}]},
+        }
+        mock_get.return_value.json.return_value = [tweet]
         result = controllers.get_collection_tweets()
-        self.assertEqual(len(result), 1)
-        self.assertEqual(result[0]["media_url_https"], "https://img.test/t.png")
+        self.assertEqual(result, [{
+            "id": 99, "screen_name": "scielo", "full_text": "tweet body",
+            "media_url_https": "https://img.test/t.png",
+        }])
+        url, = mock_get.call_args.args
+        kwargs = mock_get.call_args.kwargs
+        self.assertEqual(kwargs["timeout"], 2)
+        self.assertEqual(kwargs["params"], {"tweet_mode": "extended", "count": 10})
+        request = controllers.requests.Request("GET", url, **{
+            key: kwargs[key] for key in ("auth", "params")
+        }).prepare()
+        self.assertTrue(request.headers["Authorization"].startswith(b"OAuth "))
 
-    @patch("webapp.controllers.tweepy.API")
-    @patch("webapp.controllers.tweepy.OAuthHandler")
-    def test_get_collection_tweets_returns_empty_on_attribute_error(
-        self, mock_auth_cls, mock_api_cls
-    ):
-        tweet = Mock(spec=[])
-        mock_api_cls.return_value.user_timeline.return_value = [tweet]
+    @patch("webapp.controllers.requests.get")
+    def test_get_collection_tweets_returns_empty_on_missing_fields(self, mock_get):
+        mock_get.return_value.json.return_value = [{}]
         self.assertEqual(controllers.get_collection_tweets(), [])
 
-    @patch("webapp.controllers.tweepy.API", side_effect=RuntimeError("twitter down"))
-    @patch("webapp.controllers.tweepy.OAuthHandler")
-    def test_get_collection_tweets_returns_empty_on_api_error(
-        self, mock_auth_cls, mock_api_cls
-    ):
+    @patch("webapp.controllers.requests.get")
+    def test_get_collection_tweets_returns_empty_on_api_error(self, mock_get):
+        mock_get.return_value.raise_for_status.side_effect = controllers.requests.HTTPError()
         self.assertEqual(controllers.get_collection_tweets(), [])
 
     def test_get_collection_tweets_returns_empty_without_credentials(self):
